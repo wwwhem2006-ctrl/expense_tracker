@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker · Cloud</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+
+  <div class="dashboard">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <div class="brand">
+        <i class="fas fa-wallet"></i>
+        <h1>ExpenseTracker</h1>
+      </div>
+      <div class="guest-badge">
+        <i class="fas fa-user-secret"></i> Guest
+      </div>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+      <span class="balance-label">Total Balance</span>
+      <span class="balance-amount" id="total-balance">₹0.00</span>
+      <div class="income-expense">
+        <span><i class="fas fa-arrow-up" style="color:#00d4ff;"></i> Income: <strong id="total-income">₹0</strong></span>
+        <span><i class="fas fa-arrow-down" style="color:#ff6b6b;"></i> Expenses: <strong id="total-expenses">₹0</strong></span>
+      </div>
+    </div>
+
+    <!-- Add Transaction Form -->
+    <div class="transaction-form">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="tx-desc" placeholder="Description (e.g. Coffee)" style="flex:2;" />
+        <input type="number" id="tx-amount" placeholder="Amount (₹)" style="flex:1;" />
+        <select id="tx-category" style="flex:1;">
+          <option value="Food">🍔 Food</option>
+          <option value="Transport">🚗 Transport</option>
+          <option value="Shopping">🛍️ Shopping</option>
+          <option value="Bills">📄 Bills</option>
+          <option value="Entertainment">🎮 Entertainment</option>
+          <option value="Other">📌 Other</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:12px; margin-top:10px; flex-wrap:wrap;">
+        <button id="add-income-btn" onclick="addTransaction('income')" style="background: linear-gradient(135deg, #00d4ff, #0088cc);">
+          <i class="fas fa-plus-circle"></i> Add Income
+        </button>
+        <button id="add-expense-btn" onclick="addTransaction('expense')" style="background: linear-gradient(135deg, #ff6b6b, #cc0000);">
+          <i class="fas fa-minus-circle"></i> Add Expense
+        </button>
+        <button id="cancel-edit-btn" style="display:none; background: #2a3442;" onclick="cancelEdit()">
+          <i class="fas fa-times"></i> Cancel
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter / Sort -->
+    <div style="display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+      <button class="filter-btn active" onclick="setFilter('all')">All</button>
+      <button class="filter-btn" onclick="setFilter('income')">Income</button>
+      <button class="filter-btn" onclick="setFilter('expense')">Expenses</button>
+    </div>
+
+    <!-- Transactions List -->
+    <div id="tx-container" class="transactions-list"></div>
+  </div>
+
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
